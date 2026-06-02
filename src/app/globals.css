@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fef9f1;
+  --foreground: #1d1c17;
+  
+  /* Brand colors */
+  --color-primary: #153328;
+  --color-primary-container: #2c4a3e;
+  --color-on-primary-container: #98b9a9;
+  --color-secondary: #7d563e;
+  --color-gold: #B8943F;
+  --color-charcoal: #1E1A16;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface-variant: #414845;
+  --color-surface-container-high: #ece8e0;
 }
 
-@theme inline {
+@theme {
+  /* Override default background and foreground */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Define custom variables for tailwind classes */
+  --color-primary: var(--color-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-secondary: var(--color-secondary);
+  --color-gold: var(--color-gold);
+  --color-charcoal: var(--color-charcoal);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-surface-container-high: var(--color-surface-container-high);
+
+  /* Font Families */
+  --font-headline-lg: var(--font-eb-garamond), serif;
+  --font-display-lg: var(--font-eb-garamond), serif;
+  --font-body-md: var(--font-dm-sans), sans-serif;
+  --font-cormorant-sc: var(--font-cormorant-sc), serif;
+  --font-cormorant-garamond: var(--font-cormorant-garamond), serif;
+
+  /* Custom Spacing */
+  --spacing-gutter: 24px;
+  --spacing-container-max: 1280px;
+  --spacing-unit: 4px;
+  --spacing-margin-desktop: 64px;
+  --spacing-margin-mobile: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Custom styles from original */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+}
+
+.linen-overlay {
+  background-image: url("https://www.transparenttextures.com/patterns/linen-paper.png");
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.line-reveal {
+  overflow: hidden;
+}
+
+.line-reveal-inner {
+  display: block;
+  transform: translateY(100%);
+  animation: slideIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+  to { transform: translateY(0); }
+}
+
+/* Scroll Indicator Animations */
+@keyframes dotMove {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(6px); opacity: 0; }
+  100% { transform: translateY(6px); opacity: 0; }
+}
+
+.scroll-cue {
+  animation: scrollIn 1s ease forwards;
+  animation-delay: 1.5s;
+  opacity: 0;
+}
+
+@keyframes scrollIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.scroll-dot {
+  animation: dotMove 1.8s infinite;
+}
+
+/* Customizer styles */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.fabric-texture {
+  background-image: url("https://www.transparenttextures.com/patterns/linen.png");
+  opacity: 0.1;
+}
+
+.radio-card-input:checked + .radio-card-ui {
+  border-color: #B8943F;
+  background-color: #f2ede5;
+  box-shadow: inset 0 0 0 1px #B8943F;
+  transform: scale(1.02);
+}
+
+.step-active {
+  background-color: #B8943F;
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  background-color: rgba(184, 148, 63, 0.3);
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Image Crossfade */
+.preview-fade {
+  animation: crossFade 0.2s ease-in-out;
 }
+
+@keyframes crossFade {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+
